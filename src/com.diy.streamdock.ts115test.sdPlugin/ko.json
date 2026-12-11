@@ -1,0 +1,14 @@
+{
+  "Name": "TS115 테스트",
+  "Description": "몬스타덱 TS115에서 StreamDock SDK 플러그인이 작동하는지 확인합니다: 누름 카운터와 장치 정보 키.",
+  "Category": "TS115 테스트",
+  "com.diy.streamdock.ts115test.counter": {
+    "Name": "카운터",
+    "Tooltip": "키를 누른 횟수를 셉니다. 숫자가 올라가면 플러그인이 작동하는 것입니다."
+  },
+  "com.diy.streamdock.ts115test.info": {
+    "Name": "장치 정보",
+    "Tooltip": "앱이 알려주는 장치 정보를 보여줍니다. 누르면 다음 페이지로 넘어갑니다."
+  },
+  "Localization": {}
+}

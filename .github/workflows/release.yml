@@ -1,0 +1,25 @@
+# Builds the plugin and attaches it to a GitHub release when you push a version tag:
+#   git tag v0.1.0 && git push origin v0.1.0
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        run: scripts/build-release.sh
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "TS115 Test $GITHUB_REF_NAME" \
+            --notes "Download **com.diy.streamdock.ts115test.sdPlugin** and double-click it, or unzip the .zip into the StreamDock plugins folder. See the README for steps."

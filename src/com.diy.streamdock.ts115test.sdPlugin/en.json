@@ -1,0 +1,14 @@
+{
+  "Name": "TS115 Test",
+  "Description": "Checks that the Monstardeck TS115 runs StreamDock SDK plugins: a press counter and a device info key.",
+  "Category": "TS115 Test",
+  "com.diy.streamdock.ts115test.counter": {
+    "Name": "Counter",
+    "Tooltip": "Counts key presses. If the number goes up, the plugin works."
+  },
+  "com.diy.streamdock.ts115test.info": {
+    "Name": "Device Info",
+    "Tooltip": "Shows what the app reports about the device. Press to see the next page."
+  },
+  "Localization": {}
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ts115-test-host",
+  "private": true,
+  "description": "Fake StreamDock app for testing the TS115 Test plugin in a browser",
+  "type": "module",
+  "scripts": { "start": "node server.mjs" },
+  "dependencies": { "ws": "^8.18.0" }
+}

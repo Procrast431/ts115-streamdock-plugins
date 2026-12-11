@@ -1,0 +1,40 @@
+{
+  "SDKVersion": 3,
+  "Name": "TS115 Test",
+  "Description": "Checks that the Monstardeck TS115 runs StreamDock SDK plugins: a press counter and a device info key.",
+  "Author": "DIY",
+  "Version": "0.1.0",
+  "Icon": "static/plugin-icon.png",
+  "Category": "TS115 Test",
+  "CategoryIcon": "static/category-icon.png",
+  "CodePath": "plugin/index.html",
+  "URL": "https://github.com/Procrast431/ts115-streamdock-plugins",
+  "OS": [
+    { "Platform": "windows", "MinimumVersion": "7" },
+    { "Platform": "mac", "MinimumVersion": "10.11" }
+  ],
+  "Software": { "MinimumVersion": "2.9" },
+  "Actions": [
+    {
+      "UUID": "com.diy.streamdock.ts115test.counter",
+      "Name": "Counter",
+      "Tooltip": "Counts key presses. If the number goes up, the plugin works.",
+      "Icon": "static/action-counter.png",
+      "States": [{ "Image": "static/key-counter.png" }],
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false,
+      "PropertyInspectorPath": "propertyInspector/counter/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.ts115test.info",
+      "Name": "Device Info",
+      "Tooltip": "Shows what the app reports about the device. Press to see the next page.",
+      "Icon": "static/action-info.png",
+      "States": [{ "Image": "static/key-info.png" }],
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": false
+    }
+  ]
+}

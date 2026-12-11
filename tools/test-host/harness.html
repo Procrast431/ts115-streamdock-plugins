@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TS115 Test - fake StreamDock</title>
+<style>
+  body { font: 14px -apple-system, "Segoe UI", sans-serif; background: #0e0f13; color: #e8eaf0; margin: 24px; }
+  h1 { font-size: 18px; margin: 0 0 16px; }
+  .deck { display: grid; grid-template-columns: repeat(5, 96px); gap: 10px; padding: 16px; background: #1a1c22; border-radius: 14px; width: max-content; }
+  .key { width: 96px; height: 96px; border-radius: 10px; background: #000; border: 0; padding: 0; cursor: pointer; overflow: hidden; }
+  .key img { width: 100%; height: 100%; display: block; }
+  .key.empty { cursor: default; opacity: .35; }
+  .row { display: flex; gap: 24px; align-items: flex-start; margin-top: 20px; }
+  iframe.pi { width: 360px; height: 220px; border: 1px solid #333; background: #2d2d2d; border-radius: 8px; }
+  #log { width: 520px; height: 220px; overflow: auto; background: #15161b; border: 1px solid #333; border-radius: 8px; padding: 8px; font: 12px ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+  iframe.plugin { display: none; }
+</style>
+</head>
+<body>
+<h1>Fake StreamDock: 5 x 3 deck. Click a key to press it.</h1>
+<div class="deck" id="deck"></div>
+<div class="row">
+  <div><div>Counter settings panel</div><iframe class="pi" id="pi"></iframe></div>
+  <div><div>Log</div><div id="log"></div></div>
+</div>
+<iframe class="plugin" id="plugin"></iframe>
+
+<script>
+const PLUGIN = "/src/com.diy.streamdock.ts115test.sdPlugin";
+const port = location.port;
+const info = {
+  application: { language: "en", platform: "mac", version: "fake-1.0" },
+  plugin: { uuid: "com.diy.streamdock.ts115test", version: "0.1.0" },
+  devices: [{ id: "DEV-TS115", name: "Monstardeck TS115 (fake)", type: 0, size: { columns: 5, rows: 3 } }]
+};
+const placed = { "0,0": "ctx-counter", "1,2": "ctx-info" };
+
+const logEl = document.getElementById("log");
+const log = (t) => { logEl.textContent += t + "\n"; logEl.scrollTop = 1e9; };
+
+const deck = document.getElementById("deck");
+for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
+  const ctx = placed[`${r},${c}`];
+  const b = document.createElement("button");
+  b.className = "key" + (ctx ? "" : " empty");
+  if (ctx) { b.id = ctx; b.innerHTML = "<img>"; b.onclick = () => control.send(JSON.stringify({ type: "press", context: ctx })); }
+  deck.appendChild(b);
+}
+
+const control = new WebSocket(`ws://127.0.0.1:${port}`);
+control.onopen = () => {
+  control.send(JSON.stringify({ type: "control" }));
+  // Start the plugin the way the app does: load its page, then call its entry function.
+  const pf = document.getElementById("plugin");
+  pf.onload = () => pf.contentWindow.connectElgatoStreamDeckSocket(port, "plugin-uuid-1", "registerPlugin", JSON.stringify(info));
+  pf.src = PLUGIN + "/plugin/index.html";
+  // Open the Counter's settings panel.
+  const pi = document.getElementById("pi");
+  pi.onload = () => pi.contentWindow.connectElgatoStreamDeckSocket(port, "ctx-counter", "registerPropertyInspector",
+    JSON.stringify({ application: info.application }),
+    JSON.stringify({ action: "com.diy.streamdock.ts115test.counter", context: "ctx-counter", payload: { settings: {} } }));
+  pi.src = PLUGIN + "/propertyInspector/counter/index.html";
+};
+window.lastState = null;
+control.onmessage = (e) => {
+  const m = JSON.parse(e.data);
+  if (m.type === "image") { const img = document.querySelector(`#${m.context} img`); if (img) img.src = m.image; }
+  else if (m.type === "log") log(m.text);
+  else if (m.type === "settings") log(`settings ${m.context}: ${JSON.stringify(m.settings)}`);
+  else if (m.type === "state") window.lastState = m;
+};
+</script>
+</body>
+</html>

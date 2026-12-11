@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "fake-streamdock",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/test-host/server.mjs"],
+      "port": 8765
+    }
+  ]
+}
