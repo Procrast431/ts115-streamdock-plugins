@@ -1,0 +1,90 @@
+{
+  "SDKVersion": 3,
+  "Author": "DIY",
+  "Name": "VS Code (DIY)",
+  "Description": "Open folders, run Command Palette commands and send shortcuts to VS Code.",
+  "Version": "0.2.0",
+  "URL": "https://github.com/Procrast431/ts115-streamdock-plugins",
+  "Icon": "static/plugin-icon.png",
+  "Category": "VS Code (DIY)",
+  "CategoryIcon": "static/category-icon.png",
+  "CodePath": "plugin/index.js",
+  "CodePathWin": "plugin/index.js",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "3.10.188.226"
+  },
+  "Nodejs": {
+    "Version": "20"
+  },
+  "Actions": [
+    {
+      "UUID": "com.diy.streamdock.vscode.open",
+      "Name": "Open Folder/File",
+      "Tooltip": "Opens a folder, workspace or file in VS Code.",
+      "Icon": "static/action-open.png",
+      "States": [
+        {
+          "Image": "static/key-open.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Open"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.vscode.command",
+      "Name": "Run Command",
+      "Tooltip": "Opens the Command Palette, types a command and presses Enter.",
+      "Icon": "static/action-command.png",
+      "States": [
+        {
+          "Image": "static/key-command.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Cmd"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.vscode.hotkey",
+      "Name": "VS Code Hotkey",
+      "Tooltip": "Brings VS Code to the front and presses a shortcut.",
+      "Icon": "static/action-hotkey.png",
+      "States": [
+        {
+          "Image": "static/key-hotkey.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Hotkey"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}

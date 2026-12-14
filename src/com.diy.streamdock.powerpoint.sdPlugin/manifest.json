@@ -1,0 +1,147 @@
+{
+  "SDKVersion": 3,
+  "Author": "DIY",
+  "Name": "PowerPoint (DIY)",
+  "Description": "Start, move through and end slide shows, with a slide counter and timer.",
+  "Version": "0.2.0",
+  "URL": "https://github.com/Procrast431/ts115-streamdock-plugins",
+  "Icon": "static/plugin-icon.png",
+  "Category": "PowerPoint (DIY)",
+  "CategoryIcon": "static/category-icon.png",
+  "CodePath": "plugin/index.js",
+  "CodePathWin": "plugin/index.js",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "3.10.188.226"
+  },
+  "Nodejs": {
+    "Version": "20"
+  },
+  "Actions": [
+    {
+      "UUID": "com.diy.streamdock.powerpoint.start",
+      "Name": "Start Show",
+      "Tooltip": "Starts the slide show from the beginning or the current slide.",
+      "Icon": "static/action-start.png",
+      "States": [
+        {
+          "Image": "static/key-start.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.powerpoint.next",
+      "Name": "Next Slide",
+      "Tooltip": "Next slide or animation step. Works without PowerPoint being in front.",
+      "Icon": "static/action-next.png",
+      "States": [
+        {
+          "Image": "static/key-next.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.powerpoint.prev",
+      "Name": "Previous Slide",
+      "Tooltip": "Previous slide or animation step.",
+      "Icon": "static/action-prev.png",
+      "States": [
+        {
+          "Image": "static/key-prev.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.powerpoint.black",
+      "Name": "Blank Screen",
+      "Tooltip": "Turns the show screen black (or white). Press again to return.",
+      "Icon": "static/action-black.png",
+      "States": [
+        {
+          "Image": "static/key-black.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.powerpoint.end",
+      "Name": "End Show",
+      "Tooltip": "Ends the slide show.",
+      "Icon": "static/action-end.png",
+      "States": [
+        {
+          "Image": "static/key-end.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.powerpoint.status",
+      "Name": "Slide Counter",
+      "Tooltip": "Shows slide 3/12 and the time since the show started. Press to reset the timer.",
+      "Icon": "static/action-status.png",
+      "States": [
+        {
+          "Image": "static/key-status.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "Name": "PowerPoint (DIY)",
+  "Description": "Start, move through and end slide shows, with a slide counter and timer.",
+  "Category": "PowerPoint (DIY)",
+  "com.diy.streamdock.powerpoint.start": {
+    "Name": "Start Show",
+    "Tooltip": "Starts the slide show from the beginning or the current slide."
+  },
+  "com.diy.streamdock.powerpoint.next": {
+    "Name": "Next Slide",
+    "Tooltip": "Next slide or animation step. Works without PowerPoint being in front."
+  },
+  "com.diy.streamdock.powerpoint.prev": {
+    "Name": "Previous Slide",
+    "Tooltip": "Previous slide or animation step."
+  },
+  "com.diy.streamdock.powerpoint.black": {
+    "Name": "Blank Screen",
+    "Tooltip": "Turns the show screen black (or white). Press again to return."
+  },
+  "com.diy.streamdock.powerpoint.end": {
+    "Name": "End Show",
+    "Tooltip": "Ends the slide show."
+  },
+  "com.diy.streamdock.powerpoint.status": {
+    "Name": "Slide Counter",
+    "Tooltip": "Shows slide 3/12 and the time since the show started. Press to reset the timer."
+  },
+  "Localization": {}
+}

@@ -1,0 +1,111 @@
+{
+  "SDKVersion": 3,
+  "Author": "DIY",
+  "Name": "Obsidian (DIY)",
+  "Description": "Open notes, create notes, search and send hotkeys to Obsidian.",
+  "Version": "0.2.0",
+  "URL": "https://github.com/Procrast431/ts115-streamdock-plugins",
+  "Icon": "static/plugin-icon.png",
+  "Category": "Obsidian (DIY)",
+  "CategoryIcon": "static/category-icon.png",
+  "CodePath": "plugin/index.js",
+  "CodePathWin": "plugin/index.js",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "3.10.188.226"
+  },
+  "Nodejs": {
+    "Version": "20"
+  },
+  "Actions": [
+    {
+      "UUID": "com.diy.streamdock.obsidian.open",
+      "Name": "Open Note",
+      "Tooltip": "Opens a vault, or a note in it.",
+      "Icon": "static/action-open.png",
+      "States": [
+        {
+          "Image": "static/key-open.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Note"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.obsidian.newnote",
+      "Name": "New Note",
+      "Tooltip": "Creates a note. {date} and {time} in the name are filled in.",
+      "Icon": "static/action-newnote.png",
+      "States": [
+        {
+          "Image": "static/key-newnote.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "New"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.obsidian.search",
+      "Name": "Search",
+      "Tooltip": "Opens Obsidian search, optionally with a query.",
+      "Icon": "static/action-search.png",
+      "States": [
+        {
+          "Image": "static/key-search.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Search"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.obsidian.hotkey",
+      "Name": "Obsidian Hotkey",
+      "Tooltip": "Brings Obsidian to the front and presses a shortcut.",
+      "Icon": "static/action-hotkey.png",
+      "States": [
+        {
+          "Image": "static/key-hotkey.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Hotkey"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}

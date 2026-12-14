@@ -38,16 +38,24 @@ maps keyed by `context`, and clear them on `willDisappear`.
 | Plain hotkeys (next slide = `→`, `Ctrl+S`) | **No plugin** | Use the app's built-in hotkey action |
 
 HTML plugins cannot start processes or touch files. Do not try to work around this. Switch to Node.
-For Node, use MiraBox's `SDNodeJsSDKV2` template
-(https://github.com/MiraboxSpace/StreamDock-Plugin-SDK). Bundle dependencies (`ws`, etc.) with
-`@vercel/ncc` into `plugin/build/index.js`, because the app's built-in Node has no npm packages.
-On Windows, run PowerShell with
-`spawn("powershell.exe", ["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", cmd])`.
-Never build a command by concatenating user text into a string without quoting. Pass a
-script file path or use `-EncodedCommand`.
-Office control: PowerShell `New-Object -ComObject Excel.Application` /
-`[Runtime.InteropServices.Marshal]::GetActiveObject("PowerPoint.Application")`.
-Warn the user that work PCs may block unsigned scripts and COM automation.
+For Node, follow this repo's app plugins (`src/com.diy.streamdock.{obsidian,powerpoint,excel,notepadpp,vscode,wterminal}.sdPlugin`),
+not MiraBox's ncc-bundled template:
+- Shared code lives in `src/shared/` and is copied into each plugin by `node tools/gen-plugins.mjs`:
+  `plugin/lib/ws.js` (WebSocket client with no dependencies; Node 20 has no global WebSocket),
+  `plugin/lib/sd.js` (runtime: `sd.start({name, actions})`, each action has
+  `defaults/appear/disappear/press/settingsChanged(key)`; a thrown error shows an alert and appears on the panel's status line),
+  `plugin/lib/win.js` (one persistent PowerShell host: `win.defineScript(name, ps, mock)` + `win.ps(name, args)`;
+  `sendHotkey`, `sendSteps`, `openUri`, `launch`, `shellCommand`, `wtArg`), and
+  `propertyInspector/pi.js` (one generic settings panel built from `schema.js`).
+- Names, tooltips (en/ko), settings fields, glyphs and labels are in `tools/app-plugins.json`. Run
+  `node tools/gen-plugins.mjs` (manifest, lang files, panel) and `python3 tools/make_app_icons.py --sheet <png>`.
+  Only `plugin/index.js` is handwritten. Never edit the copies in `plugin/lib/`.
+- PowerShell scripts start with `param($a)`. User text travels only in `$a` (JSON), never in script text.
+  The host defines `Focus-App` and `Get-ComApp` for scripts. User commands for a shell go through
+  `-EncodedCommand` (`win.shellCommand`).
+- Office: `Get-ComApp 'Excel.Application' 'Excel'` / `'PowerPoint.Application'` (GetActiveObject; it never starts the app).
+- Off Windows, or with `TS115_DRYRUN=1`, `win.ps` returns each script's `mock` and `launch` only logs, so the fake host can run Node plugins.
+Warn the user that work PCs may block PowerShell (Constrained Language Mode) and COM automation.
 
 ## 3. Folder layout
 
@@ -110,18 +118,20 @@ dark theme `#14161c` / panel `#1f232c` / accent `#3ddc97`). Then render a contac
 
 1. `python3 -m json.tool` on every JSON file. `scripts/build-release.sh` also checks that every
    manifest path exists.
-2. HTML backends: run the fake host (`tools/test-host`, preview config `fake-streamdock`), open
-   `http://localhost:8765/tools/test-host/harness.html`, then click keys, change settings and
-   read the log. Point `server.mjs`/`harness.html` at the new plugin folder and action UUIDs if needed.
+2. Run the fake host (`tools/test-host`, preview config `fake-streamdock`), open
+   `http://localhost:8765/tools/test-host/harness.html?plugin=<id>`, pick the plugin, click keys, use ⚙ for
+   settings and read the log. It lists every `src/*.sdPlugin` and starts Node plugins itself in dry-run mode.
    Check the console for errors.
 3. The fake host is only an approximation. Tell the user that the real check is on the TS115.
 
 ## 8. Release (GitHub, no marketplace)
 
-- Bump `Version` in manifest.json and update the plugin path in `scripts/build-release.sh` /
-  the workflow if you add a plugin.
-- The release has two assets: `<id>.sdPlugin` (ZIP bytes, no `.zip` ending, with exactly one
-  same-named folder inside) and `<Name>-v<ver>.zip` (same contents).
+- Bump `version` in `tools/app-plugins.json` (app plugins) or `Version` in the test plugin's manifest.
+  `scripts/build-release.sh` packs every `src/*.sdPlugin` automatically and fails if
+  `gen-plugins.mjs --check` finds stale generated files.
+- Per plugin the release has `<id>.sdPlugin` (ZIP bytes, no `.zip` ending, with exactly one
+  same-named folder inside) and `TS115-<Name>-v<ver>.zip` (same contents), plus `TS115-All-Plugins.zip`.
+  Release notes come from `.github/release-notes.md`.
 - Commit, then `git tag vX.Y.Z && git push origin vX.Y.Z`. `.github/workflows/release.yml`
   builds and publishes. Commit and push only when the user asks.
 - User install: copy the folder to `%APPDATA%\HotSpot\StreamDock\plugins\`

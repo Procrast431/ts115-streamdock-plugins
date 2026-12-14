@@ -1,0 +1,90 @@
+{
+  "SDKVersion": 3,
+  "Author": "DIY",
+  "Name": "Windows Terminal (DIY)",
+  "Description": "Open terminal tabs, run commands in a tab, or run a background job with its status on the key.",
+  "Version": "0.2.0",
+  "URL": "https://github.com/Procrast431/ts115-streamdock-plugins",
+  "Icon": "static/plugin-icon.png",
+  "Category": "Windows Terminal (DIY)",
+  "CategoryIcon": "static/category-icon.png",
+  "CodePath": "plugin/index.js",
+  "CodePathWin": "plugin/index.js",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "3.10.188.226"
+  },
+  "Nodejs": {
+    "Version": "20"
+  },
+  "Actions": [
+    {
+      "UUID": "com.diy.streamdock.wterminal.open",
+      "Name": "Open Tab",
+      "Tooltip": "Opens a Windows Terminal tab with a profile and folder.",
+      "Icon": "static/action-open.png",
+      "States": [
+        {
+          "Image": "static/key-open.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Term"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.wterminal.run",
+      "Name": "Run in Tab",
+      "Tooltip": "Runs a command in a new terminal tab so you can watch it.",
+      "Icon": "static/action-run.png",
+      "States": [
+        {
+          "Image": "static/key-run.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Run"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.wterminal.job",
+      "Name": "Background Job",
+      "Tooltip": "Runs a command hidden. The key shows RUN, OK or FAIL. Press while running to stop it.",
+      "Icon": "static/action-job.png",
+      "States": [
+        {
+          "Image": "static/key-job.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Job"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}

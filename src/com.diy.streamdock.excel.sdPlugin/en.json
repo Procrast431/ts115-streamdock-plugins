@@ -1,0 +1,26 @@
+{
+  "Name": "Excel (DIY)",
+  "Description": "Run macros, recalculate, save, switch sheets and stamp the date in Excel.",
+  "Category": "Excel (DIY)",
+  "com.diy.streamdock.excel.macro": {
+    "Name": "Run Macro",
+    "Tooltip": "Runs a VBA macro in the open Excel."
+  },
+  "com.diy.streamdock.excel.recalc": {
+    "Name": "Recalculate",
+    "Tooltip": "Recalculates all workbooks, or just the active sheet."
+  },
+  "com.diy.streamdock.excel.save": {
+    "Name": "Save Workbook",
+    "Tooltip": "Saves the active workbook."
+  },
+  "com.diy.streamdock.excel.sheet": {
+    "Name": "Next/Previous Sheet",
+    "Tooltip": "Moves to the next or previous visible sheet, wrapping around."
+  },
+  "com.diy.streamdock.excel.stamp": {
+    "Name": "Insert Date/Time",
+    "Tooltip": "Writes the current date/time into the selected cell."
+  },
+  "Localization": {}
+}

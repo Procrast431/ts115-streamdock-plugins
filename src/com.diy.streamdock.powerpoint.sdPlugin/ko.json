@@ -1,0 +1,30 @@
+{
+  "Name": "PowerPoint (DIY)",
+  "Description": "슬라이드 쇼 시작/이동/종료, 슬라이드 번호와 타이머.",
+  "Category": "PowerPoint (DIY)",
+  "com.diy.streamdock.powerpoint.start": {
+    "Name": "쇼 시작",
+    "Tooltip": "처음 또는 현재 슬라이드부터 쇼를 시작합니다."
+  },
+  "com.diy.streamdock.powerpoint.next": {
+    "Name": "다음 슬라이드",
+    "Tooltip": "다음 슬라이드/애니메이션. PowerPoint가 앞에 없어도 됩니다."
+  },
+  "com.diy.streamdock.powerpoint.prev": {
+    "Name": "이전 슬라이드",
+    "Tooltip": "이전 슬라이드/애니메이션."
+  },
+  "com.diy.streamdock.powerpoint.black": {
+    "Name": "화면 가리기",
+    "Tooltip": "쇼 화면을 검게(또는 희게) 합니다. 다시 누르면 돌아옵니다."
+  },
+  "com.diy.streamdock.powerpoint.end": {
+    "Name": "쇼 끝내기",
+    "Tooltip": "슬라이드 쇼를 끝냅니다."
+  },
+  "com.diy.streamdock.powerpoint.status": {
+    "Name": "슬라이드 번호",
+    "Tooltip": "3/12 같은 슬라이드 번호와 쇼 경과 시간을 표시. 누르면 타이머 초기화."
+  },
+  "Localization": {}
+}

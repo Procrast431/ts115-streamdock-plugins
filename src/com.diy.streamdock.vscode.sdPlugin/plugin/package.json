@@ -1,0 +1,7 @@
+{
+  "name": "ts115-vscode",
+  "private": true,
+  "type": "commonjs",
+  "main": "index.js",
+  "description": "Runs in the StreamDock app's built-in Node 20. No dependencies."
+}

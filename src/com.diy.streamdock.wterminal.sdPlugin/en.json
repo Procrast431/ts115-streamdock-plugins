@@ -1,0 +1,18 @@
+{
+  "Name": "Windows Terminal (DIY)",
+  "Description": "Open terminal tabs, run commands in a tab, or run a background job with its status on the key.",
+  "Category": "Windows Terminal (DIY)",
+  "com.diy.streamdock.wterminal.open": {
+    "Name": "Open Tab",
+    "Tooltip": "Opens a Windows Terminal tab with a profile and folder."
+  },
+  "com.diy.streamdock.wterminal.run": {
+    "Name": "Run in Tab",
+    "Tooltip": "Runs a command in a new terminal tab so you can watch it."
+  },
+  "com.diy.streamdock.wterminal.job": {
+    "Name": "Background Job",
+    "Tooltip": "Runs a command hidden. The key shows RUN, OK or FAIL. Press while running to stop it."
+  },
+  "Localization": {}
+}

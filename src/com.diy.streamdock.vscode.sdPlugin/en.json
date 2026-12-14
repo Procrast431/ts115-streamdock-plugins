@@ -1,0 +1,18 @@
+{
+  "Name": "VS Code (DIY)",
+  "Description": "Open folders, run Command Palette commands and send shortcuts to VS Code.",
+  "Category": "VS Code (DIY)",
+  "com.diy.streamdock.vscode.open": {
+    "Name": "Open Folder/File",
+    "Tooltip": "Opens a folder, workspace or file in VS Code."
+  },
+  "com.diy.streamdock.vscode.command": {
+    "Name": "Run Command",
+    "Tooltip": "Opens the Command Palette, types a command and presses Enter."
+  },
+  "com.diy.streamdock.vscode.hotkey": {
+    "Name": "VS Code Hotkey",
+    "Tooltip": "Brings VS Code to the front and presses a shortcut."
+  },
+  "Localization": {}
+}

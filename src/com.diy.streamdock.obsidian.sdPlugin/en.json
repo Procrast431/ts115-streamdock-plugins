@@ -1,0 +1,22 @@
+{
+  "Name": "Obsidian (DIY)",
+  "Description": "Open notes, create notes, search and send hotkeys to Obsidian.",
+  "Category": "Obsidian (DIY)",
+  "com.diy.streamdock.obsidian.open": {
+    "Name": "Open Note",
+    "Tooltip": "Opens a vault, or a note in it."
+  },
+  "com.diy.streamdock.obsidian.newnote": {
+    "Name": "New Note",
+    "Tooltip": "Creates a note. {date} and {time} in the name are filled in."
+  },
+  "com.diy.streamdock.obsidian.search": {
+    "Name": "Search",
+    "Tooltip": "Opens Obsidian search, optionally with a query."
+  },
+  "com.diy.streamdock.obsidian.hotkey": {
+    "Name": "Obsidian Hotkey",
+    "Tooltip": "Brings Obsidian to the front and presses a shortcut."
+  },
+  "Localization": {}
+}

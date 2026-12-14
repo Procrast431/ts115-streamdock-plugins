@@ -1,0 +1,26 @@
+{
+  "Name": "Excel (DIY)",
+  "Description": "Excel 매크로 실행, 재계산, 저장, 시트 이동, 날짜 입력.",
+  "Category": "Excel (DIY)",
+  "com.diy.streamdock.excel.macro": {
+    "Name": "매크로 실행",
+    "Tooltip": "열린 Excel에서 VBA 매크로를 실행합니다."
+  },
+  "com.diy.streamdock.excel.recalc": {
+    "Name": "재계산",
+    "Tooltip": "모든 통합문서 또는 현재 시트를 다시 계산합니다."
+  },
+  "com.diy.streamdock.excel.save": {
+    "Name": "통합문서 저장",
+    "Tooltip": "현재 통합문서를 저장합니다."
+  },
+  "com.diy.streamdock.excel.sheet": {
+    "Name": "다음/이전 시트",
+    "Tooltip": "다음 또는 이전 시트로 이동합니다(끝에서 처음으로)."
+  },
+  "com.diy.streamdock.excel.stamp": {
+    "Name": "날짜/시간 입력",
+    "Tooltip": "선택한 셀에 현재 날짜/시간을 씁니다."
+  },
+  "Localization": {}
+}

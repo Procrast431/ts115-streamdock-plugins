@@ -1,0 +1,128 @@
+{
+  "SDKVersion": 3,
+  "Author": "DIY",
+  "Name": "Excel (DIY)",
+  "Description": "Run macros, recalculate, save, switch sheets and stamp the date in Excel.",
+  "Version": "0.2.0",
+  "URL": "https://github.com/Procrast431/ts115-streamdock-plugins",
+  "Icon": "static/plugin-icon.png",
+  "Category": "Excel (DIY)",
+  "CategoryIcon": "static/category-icon.png",
+  "CodePath": "plugin/index.js",
+  "CodePathWin": "plugin/index.js",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "3.10.188.226"
+  },
+  "Nodejs": {
+    "Version": "20"
+  },
+  "Actions": [
+    {
+      "UUID": "com.diy.streamdock.excel.macro",
+      "Name": "Run Macro",
+      "Tooltip": "Runs a VBA macro in the open Excel.",
+      "Icon": "static/action-macro.png",
+      "States": [
+        {
+          "Image": "static/key-macro.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Macro"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.excel.recalc",
+      "Name": "Recalculate",
+      "Tooltip": "Recalculates all workbooks, or just the active sheet.",
+      "Icon": "static/action-recalc.png",
+      "States": [
+        {
+          "Image": "static/key-recalc.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.excel.save",
+      "Name": "Save Workbook",
+      "Tooltip": "Saves the active workbook.",
+      "Icon": "static/action-save.png",
+      "States": [
+        {
+          "Image": "static/key-save.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.excel.sheet",
+      "Name": "Next/Previous Sheet",
+      "Tooltip": "Moves to the next or previous visible sheet, wrapping around.",
+      "Icon": "static/action-sheet.png",
+      "States": [
+        {
+          "Image": "static/key-sheet.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.excel.stamp",
+      "Name": "Insert Date/Time",
+      "Tooltip": "Writes the current date/time into the selected cell.",
+      "Icon": "static/action-stamp.png",
+      "States": [
+        {
+          "Image": "static/key-stamp.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}

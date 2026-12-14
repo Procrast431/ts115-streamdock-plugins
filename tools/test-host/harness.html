@@ -2,73 +2,125 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>TS115 Test - fake StreamDock</title>
+<title>Fake StreamDock</title>
 <style>
   body { font: 14px -apple-system, "Segoe UI", sans-serif; background: #0e0f13; color: #e8eaf0; margin: 24px; }
-  h1 { font-size: 18px; margin: 0 0 16px; }
+  h1 { font-size: 18px; margin: 0 0 12px; }
+  .bar { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+  select, button.tool { background: #23262e; color: #e8eaf0; border: 1px solid #3a3f4b; border-radius: 6px; padding: 5px 10px; font: inherit; }
   .deck { display: grid; grid-template-columns: repeat(5, 96px); gap: 10px; padding: 16px; background: #1a1c22; border-radius: 14px; width: max-content; }
-  .key { width: 96px; height: 96px; border-radius: 10px; background: #000; border: 0; padding: 0; cursor: pointer; overflow: hidden; }
+  .key { position: relative; width: 96px; height: 96px; border-radius: 10px; background: #000; border: 0; padding: 0; cursor: pointer; overflow: hidden; }
   .key img { width: 100%; height: 100%; display: block; }
+  .key .title { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; color: #fff; font: 600 11px/1.15 -apple-system, sans-serif; white-space: pre; text-shadow: 0 0 3px #000, 0 0 3px #000; pointer-events: none; }
+  .key .gear { position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 9px; background: rgba(0,0,0,.55); color: #ccc; font-size: 11px; line-height: 18px; text-align: center; }
+  .key.selected { outline: 2px solid #3ddc97; }
+  .key.ok { box-shadow: 0 0 0 4px #3ddc97; }
+  .key.alert { box-shadow: 0 0 0 4px #ff5a5a; }
   .key.empty { cursor: default; opacity: .35; }
   .row { display: flex; gap: 24px; align-items: flex-start; margin-top: 20px; }
-  iframe.pi { width: 360px; height: 220px; border: 1px solid #333; background: #2d2d2d; border-radius: 8px; }
-  #log { width: 520px; height: 220px; overflow: auto; background: #15161b; border: 1px solid #333; border-radius: 8px; padding: 8px; font: 12px ui-monospace, Menlo, monospace; white-space: pre-wrap; }
+  iframe.pi { width: 380px; height: 360px; border: 1px solid #333; background: #2d2d2d; border-radius: 8px; }
+  #log { width: 560px; height: 360px; overflow: auto; background: #15161b; border: 1px solid #333; border-radius: 8px; padding: 8px; font: 12px ui-monospace, Menlo, monospace; white-space: pre-wrap; }
   iframe.plugin { display: none; }
 </style>
 </head>
 <body>
-<h1>Fake StreamDock: 5 x 3 deck. Click a key to press it.</h1>
+<h1>Fake StreamDock: 5 x 3 deck. Click a key to press it, ⚙ to open its settings.</h1>
+<div class="bar">
+  <select id="plugin"></select>
+  <button class="tool" id="restart">Restart plugin</button>
+  <button class="tool" id="page">Switch page away and back</button>
+  <span id="kind" style="color:#8a93a6"></span>
+</div>
 <div class="deck" id="deck"></div>
 <div class="row">
-  <div><div>Counter settings panel</div><iframe class="pi" id="pi"></iframe></div>
+  <div><div id="piLabel">Settings panel</div><iframe class="pi" id="pi"></iframe></div>
   <div><div>Log</div><div id="log"></div></div>
 </div>
-<iframe class="plugin" id="plugin"></iframe>
+<iframe class="plugin" id="pluginFrame"></iframe>
 
 <script>
-const PLUGIN = "/src/com.diy.streamdock.ts115test.sdPlugin";
 const port = location.port;
-const info = {
-  application: { language: "en", platform: "mac", version: "fake-1.0" },
-  plugin: { uuid: "com.diy.streamdock.ts115test", version: "0.1.0" },
-  devices: [{ id: "DEV-TS115", name: "Monstardeck TS115 (fake)", type: 0, size: { columns: 5, rows: 3 } }]
-};
-const placed = { "0,0": "ctx-counter", "1,2": "ctx-info" };
-
 const logEl = document.getElementById("log");
 const log = (t) => { logEl.textContent += t + "\n"; logEl.scrollTop = 1e9; };
-
 const deck = document.getElementById("deck");
-for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
-  const ctx = placed[`${r},${c}`];
-  const b = document.createElement("button");
-  b.className = "key" + (ctx ? "" : " empty");
-  if (ctx) { b.id = ctx; b.innerHTML = "<img>"; b.onclick = () => control.send(JSON.stringify({ type: "press", context: ctx })); }
-  deck.appendChild(b);
+const select = document.getElementById("plugin");
+let current = null;
+let control = null;
+
+function drawDeck(keys) {
+  deck.innerHTML = "";
+  const at = {};
+  keys.forEach((k) => (at[`${k.coordinates.row},${k.coordinates.column}`] = k));
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) {
+    const k = at[`${r},${c}`];
+    const b = document.createElement("button");
+    b.className = "key" + (k ? "" : " empty");
+    if (k) {
+      b.id = k.context;
+      b.title = k.name;
+      b.innerHTML = `<img src="${k.image}"><div class="title"></div>` + (k.pi ? `<div class="gear">⚙</div>` : "");
+      b.querySelector(".title").textContent = k.title || "";
+      b.onclick = (e) => {
+        if (e.target.classList.contains("gear")) openPi(k);
+        else control.send(JSON.stringify({ type: "press", context: k.context }));
+      };
+    }
+    deck.appendChild(b);
+  }
 }
 
-const control = new WebSocket(`ws://127.0.0.1:${port}`);
-control.onopen = () => {
-  control.send(JSON.stringify({ type: "control" }));
-  // Start the plugin the way the app does: load its page, then call its entry function.
-  const pf = document.getElementById("plugin");
-  pf.onload = () => pf.contentWindow.connectElgatoStreamDeckSocket(port, "plugin-uuid-1", "registerPlugin", JSON.stringify(info));
-  pf.src = PLUGIN + "/plugin/index.html";
-  // Open the Counter's settings panel.
+function openPi(k) {
+  document.querySelectorAll(".key.selected").forEach((el) => el.classList.remove("selected"));
+  document.getElementById(k.context).classList.add("selected");
+  document.getElementById("piLabel").textContent = `Settings panel: ${k.name}`;
   const pi = document.getElementById("pi");
-  pi.onload = () => pi.contentWindow.connectElgatoStreamDeckSocket(port, "ctx-counter", "registerPropertyInspector",
-    JSON.stringify({ application: info.application }),
-    JSON.stringify({ action: "com.diy.streamdock.ts115test.counter", context: "ctx-counter", payload: { settings: {} } }));
-  pi.src = PLUGIN + "/propertyInspector/counter/index.html";
-};
-window.lastState = null;
-control.onmessage = (e) => {
-  const m = JSON.parse(e.data);
-  if (m.type === "image") { const img = document.querySelector(`#${m.context} img`); if (img) img.src = m.image; }
-  else if (m.type === "log") log(m.text);
-  else if (m.type === "settings") log(`settings ${m.context}: ${JSON.stringify(m.settings)}`);
-  else if (m.type === "state") window.lastState = m;
-};
+  pi.onload = () => pi.contentWindow.connectElgatoStreamDeckSocket && pi.contentWindow.connectElgatoStreamDeckSocket(port, k.context, "registerPropertyInspector",
+    JSON.stringify({ application: current.info.application }),
+    JSON.stringify({ action: k.action, context: k.context, payload: { settings: k.settings } }));
+  pi.src = k.pi + "?t=" + Date.now();
+}
+
+function connect(plugin, restart) {
+  if (control) { control.onclose = null; control.close(); }
+  control = new WebSocket(`ws://127.0.0.1:${port}`);
+  control.onopen = () => control.send(JSON.stringify({ type: "control", plugin, restart: !!restart }));
+  window.lastState = null;
+  control.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.type === "plugin") {
+      current = m;
+      select.value = m.dir;
+      document.getElementById("kind").textContent = m.kind === "node" ? "Node backend (dry run: nothing is sent to Windows apps)" : "HTML backend";
+      drawDeck(m.keys);
+      if (!m.reattach) log(`--- ${m.dir} (${m.kind})`);
+      const pf = document.getElementById("pluginFrame");
+      if (m.kind === "html" && !m.reattach) {
+        pf.onload = () => pf.contentWindow.connectElgatoStreamDeckSocket(port, m.pluginUUID, "registerPlugin", JSON.stringify(m.info));
+        pf.src = m.codePath;
+      } else if (m.kind === "node") { pf.onload = null; pf.src = "about:blank"; }
+      const first = m.keys.find((k) => k.pi);
+      if (first) openPi(first);
+    } else if (m.type === "image") { const img = document.querySelector(`#${m.context} img`); if (img) img.src = m.image; }
+    else if (m.type === "title") { const t = document.querySelector(`#${m.context} .title`); if (t) t.textContent = m.title; }
+    else if (m.type === "flash") {
+      const el = document.getElementById(m.context);
+      if (el) { const cls = m.kind === "showOk" ? "ok" : "alert"; el.classList.add(cls); setTimeout(() => el.classList.remove(cls), 900); }
+    }
+    else if (m.type === "log") log(m.text);
+    else if (m.type === "settings") log(`settings ${m.context}: ${JSON.stringify(m.settings)}`);
+    else if (m.type === "state") window.lastState = m;
+  };
+}
+
+fetch("/api/plugins").then((r) => r.json()).then((plugins) => {
+  plugins.forEach((p) => { const o = document.createElement("option"); o.value = p.dir; o.textContent = `${p.name}  (${p.dir})`; select.appendChild(o); });
+  const want = new URLSearchParams(location.search).get("plugin");
+  const dir = want ? (plugins.find((p) => p.dir.includes(want)) || plugins[0]).dir : null;
+  connect(dir);
+});
+select.onchange = () => connect(select.value, true);
+document.getElementById("restart").onclick = () => connect(select.value, true);
+document.getElementById("page").onclick = () => { log("--- page away (1.5 s) and back"); control.send(JSON.stringify({ type: "page" })); };
 </script>
 </body>
 </html>

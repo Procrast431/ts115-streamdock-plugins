@@ -1,0 +1,18 @@
+{
+  "Name": "VS Code (DIY)",
+  "Description": "VS Code 폴더 열기, 명령 팔레트 실행, 단축키 보내기.",
+  "Category": "VS Code (DIY)",
+  "com.diy.streamdock.vscode.open": {
+    "Name": "폴더/파일 열기",
+    "Tooltip": "VS Code에서 폴더, 작업 영역, 파일을 엽니다."
+  },
+  "com.diy.streamdock.vscode.command": {
+    "Name": "명령 실행",
+    "Tooltip": "명령 팔레트를 열고 명령을 입력한 뒤 Enter를 누릅니다."
+  },
+  "com.diy.streamdock.vscode.hotkey": {
+    "Name": "VS Code 단축키",
+    "Tooltip": "VS Code를 앞으로 가져온 뒤 단축키를 누릅니다."
+  },
+  "Localization": {}
+}

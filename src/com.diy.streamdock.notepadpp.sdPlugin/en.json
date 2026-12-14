@@ -1,0 +1,14 @@
+{
+  "Name": "Notepad++ (DIY)",
+  "Description": "Open files in Notepad++ and send it shortcuts.",
+  "Category": "Notepad++ (DIY)",
+  "com.diy.streamdock.notepadpp.open": {
+    "Name": "Open File",
+    "Tooltip": "Opens a file in Notepad++, optionally at a line."
+  },
+  "com.diy.streamdock.notepadpp.hotkey": {
+    "Name": "Notepad++ Hotkey",
+    "Tooltip": "Brings Notepad++ to the front and presses a shortcut."
+  },
+  "Localization": {}
+}

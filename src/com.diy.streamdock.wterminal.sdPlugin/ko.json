@@ -1,0 +1,18 @@
+{
+  "Name": "Windows 터미널 (DIY)",
+  "Description": "터미널 탭 열기, 탭에서 명령 실행, 백그라운드 작업 실행(키에 상태 표시).",
+  "Category": "Windows 터미널 (DIY)",
+  "com.diy.streamdock.wterminal.open": {
+    "Name": "탭 열기",
+    "Tooltip": "프로필과 폴더를 지정해 터미널 탭을 엽니다."
+  },
+  "com.diy.streamdock.wterminal.run": {
+    "Name": "탭에서 실행",
+    "Tooltip": "새 터미널 탭에서 명령을 실행합니다."
+  },
+  "com.diy.streamdock.wterminal.job": {
+    "Name": "백그라운드 작업",
+    "Tooltip": "명령을 숨겨서 실행. 키에 RUN/OK/FAIL 표시. 실행 중 누르면 중지."
+  },
+  "Localization": {}
+}

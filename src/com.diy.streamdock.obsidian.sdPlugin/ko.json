@@ -1,0 +1,22 @@
+{
+  "Name": "Obsidian (DIY)",
+  "Description": "Obsidian 노트 열기, 새 노트, 검색, 단축키 보내기.",
+  "Category": "Obsidian (DIY)",
+  "com.diy.streamdock.obsidian.open": {
+    "Name": "노트 열기",
+    "Tooltip": "보관함 또는 그 안의 노트를 엽니다."
+  },
+  "com.diy.streamdock.obsidian.newnote": {
+    "Name": "새 노트",
+    "Tooltip": "노트를 만듭니다. 이름의 {date}, {time}은 자동으로 채워집니다."
+  },
+  "com.diy.streamdock.obsidian.search": {
+    "Name": "검색",
+    "Tooltip": "Obsidian 검색을 엽니다. 검색어를 넣을 수 있습니다."
+  },
+  "com.diy.streamdock.obsidian.hotkey": {
+    "Name": "Obsidian 단축키",
+    "Tooltip": "Obsidian을 앞으로 가져온 뒤 단축키를 누릅니다."
+  },
+  "Localization": {}
+}

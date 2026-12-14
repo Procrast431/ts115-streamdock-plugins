@@ -1,0 +1,14 @@
+{
+  "Name": "Notepad++ (DIY)",
+  "Description": "Notepad++로 파일 열기, 단축키 보내기.",
+  "Category": "Notepad++ (DIY)",
+  "com.diy.streamdock.notepadpp.open": {
+    "Name": "파일 열기",
+    "Tooltip": "Notepad++로 파일을 엽니다(줄 번호 선택)."
+  },
+  "com.diy.streamdock.notepadpp.hotkey": {
+    "Name": "Notepad++ 단축키",
+    "Tooltip": "Notepad++를 앞으로 가져온 뒤 단축키를 누릅니다."
+  },
+  "Localization": {}
+}

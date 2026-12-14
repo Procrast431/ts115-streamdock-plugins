@@ -1,0 +1,261 @@
+{
+  "_about": "Source of truth for the Windows app plugins. tools/gen-plugins.mjs writes each plugin's manifest.json, en.json, ko.json and propertyInspector/schema.js from this file; tools/make_app_icons.py draws the icons. plugin/index.js is written by hand.",
+  "version": "0.2.0",
+  "plugins": [
+    {
+      "id": "obsidian",
+      "name": { "en": "Obsidian (DIY)", "ko": "Obsidian (DIY)" },
+      "description": { "en": "Open notes, create notes, search and send hotkeys to Obsidian.", "ko": "Obsidian 노트 열기, 새 노트, 검색, 단축키 보내기." },
+      "band": "OBSIDIAN",
+      "badge": "Ob",
+      "color": [124, 58, 237],
+      "actions": [
+        {
+          "id": "open", "glyph": "doc", "titled": true, "title": "Note",
+          "name": { "en": "Open Note", "ko": "노트 열기" },
+          "tooltip": { "en": "Opens a vault, or a note in it.", "ko": "보관함 또는 그 안의 노트를 엽니다." },
+          "fields": [
+            { "key": "vault", "type": "text", "label": { "en": "Vault", "ko": "보관함" }, "placeholder": "My Vault" },
+            { "key": "file", "type": "text", "label": { "en": "Note", "ko": "노트" }, "placeholder": "Folder/Note", "help": { "en": "Path inside the vault, without .md. Empty opens the vault.", "ko": "보관함 안의 경로(.md 없이). 비우면 보관함만 엽니다." } }
+          ]
+        },
+        {
+          "id": "newnote", "glyph": "docplus", "titled": true, "title": "New",
+          "name": { "en": "New Note", "ko": "새 노트" },
+          "tooltip": { "en": "Creates a note. {date} and {time} in the name are filled in.", "ko": "노트를 만듭니다. 이름의 {date}, {time}은 자동으로 채워집니다." },
+          "fields": [
+            { "key": "vault", "type": "text", "label": { "en": "Vault", "ko": "보관함" }, "placeholder": "My Vault" },
+            { "key": "folder", "type": "text", "label": { "en": "Folder", "ko": "폴더" }, "placeholder": "Inbox" },
+            { "key": "name", "type": "text", "label": { "en": "Name", "ko": "이름" }, "default": "{date} {time}" },
+            { "key": "content", "type": "textarea", "label": { "en": "Text", "ko": "내용" }, "placeholder": "- " }
+          ]
+        },
+        {
+          "id": "search", "glyph": "search", "titled": true, "title": "Search",
+          "name": { "en": "Search", "ko": "검색" },
+          "tooltip": { "en": "Opens Obsidian search, optionally with a query.", "ko": "Obsidian 검색을 엽니다. 검색어를 넣을 수 있습니다." },
+          "fields": [
+            { "key": "vault", "type": "text", "label": { "en": "Vault", "ko": "보관함" }, "placeholder": "My Vault" },
+            { "key": "query", "type": "text", "label": { "en": "Query", "ko": "검색어" }, "placeholder": "tag:#todo" }
+          ]
+        },
+        {
+          "id": "hotkey", "glyph": "keyboard", "titled": true, "title": "Hotkey",
+          "name": { "en": "Obsidian Hotkey", "ko": "Obsidian 단축키" },
+          "tooltip": { "en": "Brings Obsidian to the front and presses a shortcut.", "ko": "Obsidian을 앞으로 가져온 뒤 단축키를 누릅니다." },
+          "fields": [
+            { "key": "keys", "type": "text", "label": { "en": "Keys", "ko": "키" }, "default": "Ctrl+P", "help": { "en": "e.g. Ctrl+P, Ctrl+Shift+F, Alt+Left. Spaces separate a sequence: Ctrl+K Ctrl+S", "ko": "예: Ctrl+P, Ctrl+Shift+F, Alt+Left. 공백으로 연속 입력: Ctrl+K Ctrl+S" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "powerpoint",
+      "name": { "en": "PowerPoint (DIY)", "ko": "PowerPoint (DIY)" },
+      "description": { "en": "Start, move through and end slide shows, with a slide counter and timer.", "ko": "슬라이드 쇼 시작/이동/종료, 슬라이드 번호와 타이머." },
+      "band": "POWERPOINT",
+      "badge": "P",
+      "color": [210, 71, 38],
+      "actions": [
+        {
+          "id": "start", "glyph": "play", "label": "START",
+          "name": { "en": "Start Show", "ko": "쇼 시작" },
+          "tooltip": { "en": "Starts the slide show from the beginning or the current slide.", "ko": "처음 또는 현재 슬라이드부터 쇼를 시작합니다." },
+          "fields": [
+            { "key": "from", "type": "select", "label": { "en": "From", "ko": "시작" }, "default": "beginning", "options": [["beginning", { "en": "Beginning", "ko": "처음부터" }], ["current", { "en": "Current slide", "ko": "현재 슬라이드부터" }]] }
+          ]
+        },
+        {
+          "id": "next", "glyph": "right", "label": "NEXT",
+          "name": { "en": "Next Slide", "ko": "다음 슬라이드" },
+          "tooltip": { "en": "Next slide or animation step. Works without PowerPoint being in front.", "ko": "다음 슬라이드/애니메이션. PowerPoint가 앞에 없어도 됩니다." },
+          "fields": []
+        },
+        {
+          "id": "prev", "glyph": "left", "label": "BACK",
+          "name": { "en": "Previous Slide", "ko": "이전 슬라이드" },
+          "tooltip": { "en": "Previous slide or animation step.", "ko": "이전 슬라이드/애니메이션." },
+          "fields": []
+        },
+        {
+          "id": "black", "glyph": "screen", "label": "BLANK",
+          "name": { "en": "Blank Screen", "ko": "화면 가리기" },
+          "tooltip": { "en": "Turns the show screen black (or white). Press again to return.", "ko": "쇼 화면을 검게(또는 희게) 합니다. 다시 누르면 돌아옵니다." },
+          "fields": [
+            { "key": "color", "type": "select", "label": { "en": "Color", "ko": "색" }, "default": "black", "options": [["black", { "en": "Black", "ko": "검정" }], ["white", { "en": "White", "ko": "흰색" }]] }
+          ]
+        },
+        {
+          "id": "end", "glyph": "stop", "label": "END",
+          "name": { "en": "End Show", "ko": "쇼 끝내기" },
+          "tooltip": { "en": "Ends the slide show.", "ko": "슬라이드 쇼를 끝냅니다." },
+          "fields": []
+        },
+        {
+          "id": "status", "glyph": "screen", "titled": true, "userTitle": false, "title": "",
+          "name": { "en": "Slide Counter", "ko": "슬라이드 번호" },
+          "tooltip": { "en": "Shows slide 3/12 and the time since the show started. Press to reset the timer.", "ko": "3/12 같은 슬라이드 번호와 쇼 경과 시간을 표시. 누르면 타이머 초기화." },
+          "fields": [
+            { "key": "timer", "type": "checkbox", "label": { "en": "Timer", "ko": "타이머" }, "default": true, "text": { "en": "Show elapsed time", "ko": "경과 시간 표시" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "excel",
+      "name": { "en": "Excel (DIY)", "ko": "Excel (DIY)" },
+      "description": { "en": "Run macros, recalculate, save, switch sheets and stamp the date in Excel.", "ko": "Excel 매크로 실행, 재계산, 저장, 시트 이동, 날짜 입력." },
+      "band": "EXCEL",
+      "badge": "X",
+      "color": [16, 124, 65],
+      "actions": [
+        {
+          "id": "macro", "glyph": "bolt", "titled": true, "title": "Macro",
+          "name": { "en": "Run Macro", "ko": "매크로 실행" },
+          "tooltip": { "en": "Runs a VBA macro in the open Excel.", "ko": "열린 Excel에서 VBA 매크로를 실행합니다." },
+          "fields": [
+            { "key": "macro", "type": "text", "label": { "en": "Macro", "ko": "매크로" }, "placeholder": "PERSONAL.XLSB!MyMacro", "help": { "en": "Name as in Alt+F8. Add Book.xlsm! if it is in another workbook.", "ko": "Alt+F8에 보이는 이름. 다른 통합문서면 Book.xlsm! 를 앞에 붙이세요." } }
+          ]
+        },
+        {
+          "id": "recalc", "glyph": "cycle", "label": "CALC",
+          "name": { "en": "Recalculate", "ko": "재계산" },
+          "tooltip": { "en": "Recalculates all workbooks, or just the active sheet.", "ko": "모든 통합문서 또는 현재 시트를 다시 계산합니다." },
+          "fields": [
+            { "key": "scope", "type": "select", "label": { "en": "Scope", "ko": "범위" }, "default": "full", "options": [["full", { "en": "Everything (full)", "ko": "전체" }], ["sheet", { "en": "Active sheet", "ko": "현재 시트" }]] }
+          ]
+        },
+        {
+          "id": "save", "glyph": "floppy", "label": "SAVE",
+          "name": { "en": "Save Workbook", "ko": "통합문서 저장" },
+          "tooltip": { "en": "Saves the active workbook.", "ko": "현재 통합문서를 저장합니다." },
+          "fields": []
+        },
+        {
+          "id": "sheet", "glyph": "tabs", "label": "SHEET",
+          "name": { "en": "Next/Previous Sheet", "ko": "다음/이전 시트" },
+          "tooltip": { "en": "Moves to the next or previous visible sheet, wrapping around.", "ko": "다음 또는 이전 시트로 이동합니다(끝에서 처음으로)." },
+          "fields": [
+            { "key": "dir", "type": "select", "label": { "en": "Direction", "ko": "방향" }, "default": "next", "options": [["next", { "en": "Next", "ko": "다음" }], ["prev", { "en": "Previous", "ko": "이전" }]] }
+          ]
+        },
+        {
+          "id": "stamp", "glyph": "clock", "label": "DATE",
+          "name": { "en": "Insert Date/Time", "ko": "날짜/시간 입력" },
+          "tooltip": { "en": "Writes the current date/time into the selected cell.", "ko": "선택한 셀에 현재 날짜/시간을 씁니다." },
+          "fields": [
+            { "key": "format", "type": "text", "label": { "en": "Format", "ko": "형식" }, "default": "yyyy-MM-dd HH:mm", "help": { "en": ".NET format: yyyy-MM-dd, HH:mm:ss, ...", "ko": ".NET 형식: yyyy-MM-dd, HH:mm:ss 등" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notepadpp",
+      "name": { "en": "Notepad++ (DIY)", "ko": "Notepad++ (DIY)" },
+      "description": { "en": "Open files in Notepad++ and send it shortcuts.", "ko": "Notepad++로 파일 열기, 단축키 보내기." },
+      "band": "NOTEPAD++",
+      "badge": "N++",
+      "color": [86, 160, 52],
+      "actions": [
+        {
+          "id": "open", "glyph": "doc", "titled": true, "title": "Open",
+          "name": { "en": "Open File", "ko": "파일 열기" },
+          "tooltip": { "en": "Opens a file in Notepad++, optionally at a line.", "ko": "Notepad++로 파일을 엽니다(줄 번호 선택)." },
+          "fields": [
+            { "key": "file", "type": "text", "label": { "en": "File", "ko": "파일" }, "placeholder": "C:\\work\\run.log" },
+            { "key": "line", "type": "text", "label": { "en": "Line", "ko": "줄" }, "placeholder": "1", "help": { "en": "Empty: Notepad++ decides. Large number = end of file.", "ko": "비우면 기본값. 큰 숫자 = 파일 끝." } },
+            { "key": "exe", "type": "text", "label": { "en": "notepad++.exe", "ko": "notepad++.exe" }, "placeholder": "auto", "help": { "en": "Only if Notepad++ is not in Program Files.", "ko": "Program Files에 없을 때만 입력." } }
+          ]
+        },
+        {
+          "id": "hotkey", "glyph": "keyboard", "titled": true, "title": "Hotkey",
+          "name": { "en": "Notepad++ Hotkey", "ko": "Notepad++ 단축키" },
+          "tooltip": { "en": "Brings Notepad++ to the front and presses a shortcut.", "ko": "Notepad++를 앞으로 가져온 뒤 단축키를 누릅니다." },
+          "fields": [
+            { "key": "keys", "type": "text", "label": { "en": "Keys", "ko": "키" }, "default": "Ctrl+N", "help": { "en": "e.g. Ctrl+N, Ctrl+Shift+F, F5. Spaces separate a sequence.", "ko": "예: Ctrl+N, Ctrl+Shift+F, F5. 공백으로 연속 입력." } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vscode",
+      "name": { "en": "VS Code (DIY)", "ko": "VS Code (DIY)" },
+      "description": { "en": "Open folders, run Command Palette commands and send shortcuts to VS Code.", "ko": "VS Code 폴더 열기, 명령 팔레트 실행, 단축키 보내기." },
+      "band": "VS CODE",
+      "badge": "</>",
+      "color": [0, 122, 204],
+      "actions": [
+        {
+          "id": "open", "glyph": "folder", "titled": true, "title": "Open",
+          "name": { "en": "Open Folder/File", "ko": "폴더/파일 열기" },
+          "tooltip": { "en": "Opens a folder, workspace or file in VS Code.", "ko": "VS Code에서 폴더, 작업 영역, 파일을 엽니다." },
+          "fields": [
+            { "key": "path", "type": "text", "label": { "en": "Path", "ko": "경로" }, "placeholder": "C:\\work\\project" },
+            { "key": "line", "type": "text", "label": { "en": "Line", "ko": "줄" }, "placeholder": "", "help": { "en": "Files only: jump to this line.", "ko": "파일일 때만: 이 줄로 이동." } },
+            { "key": "newWindow", "type": "checkbox", "label": { "en": "Window", "ko": "창" }, "default": false, "text": { "en": "Open in a new window", "ko": "새 창에서 열기" } },
+            { "key": "exe", "type": "text", "label": { "en": "Code.exe", "ko": "Code.exe" }, "placeholder": "auto", "help": { "en": "Only if VS Code is not in the usual place.", "ko": "기본 위치에 없을 때만 입력." } }
+          ]
+        },
+        {
+          "id": "command", "glyph": "palette", "titled": true, "title": "Cmd",
+          "name": { "en": "Run Command", "ko": "명령 실행" },
+          "tooltip": { "en": "Opens the Command Palette, types a command and presses Enter.", "ko": "명령 팔레트를 열고 명령을 입력한 뒤 Enter를 누릅니다." },
+          "fields": [
+            { "key": "command", "type": "text", "label": { "en": "Command", "ko": "명령" }, "default": "View: Toggle Terminal", "help": { "en": "Exactly as shown in the palette. The top match runs.", "ko": "팔레트에 보이는 그대로. 가장 위 결과가 실행됩니다." } }
+          ]
+        },
+        {
+          "id": "hotkey", "glyph": "keyboard", "titled": true, "title": "Hotkey",
+          "name": { "en": "VS Code Hotkey", "ko": "VS Code 단축키" },
+          "tooltip": { "en": "Brings VS Code to the front and presses a shortcut.", "ko": "VS Code를 앞으로 가져온 뒤 단축키를 누릅니다." },
+          "fields": [
+            { "key": "keys", "type": "text", "label": { "en": "Keys", "ko": "키" }, "default": "Ctrl+Shift+`", "help": { "en": "e.g. Ctrl+Shift+`, F5, Ctrl+K Ctrl+S", "ko": "예: Ctrl+Shift+`, F5, Ctrl+K Ctrl+S" } }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wterminal",
+      "name": { "en": "Windows Terminal (DIY)", "ko": "Windows 터미널 (DIY)" },
+      "description": { "en": "Open terminal tabs, run commands in a tab, or run a background job with its status on the key.", "ko": "터미널 탭 열기, 탭에서 명령 실행, 백그라운드 작업 실행(키에 상태 표시)." },
+      "band": "TERMINAL",
+      "badge": ">_",
+      "color": [50, 54, 64],
+      "actions": [
+        {
+          "id": "open", "glyph": "prompt", "titled": true, "title": "Term",
+          "name": { "en": "Open Tab", "ko": "탭 열기" },
+          "tooltip": { "en": "Opens a Windows Terminal tab with a profile and folder.", "ko": "프로필과 폴더를 지정해 터미널 탭을 엽니다." },
+          "fields": [
+            { "key": "profile", "type": "text", "label": { "en": "Profile", "ko": "프로필" }, "placeholder": "Windows PowerShell", "help": { "en": "Name from Terminal settings. Empty = default profile.", "ko": "터미널 설정의 이름. 비우면 기본 프로필." } },
+            { "key": "folder", "type": "text", "label": { "en": "Folder", "ko": "폴더" }, "placeholder": "C:\\work" },
+            { "key": "window", "type": "select", "label": { "en": "Where", "ko": "위치" }, "default": "tab", "options": [["tab", { "en": "New tab in last window", "ko": "마지막 창의 새 탭" }], ["new", { "en": "New window", "ko": "새 창" }]] }
+          ]
+        },
+        {
+          "id": "run", "glyph": "play", "titled": true, "title": "Run",
+          "name": { "en": "Run in Tab", "ko": "탭에서 실행" },
+          "tooltip": { "en": "Runs a command in a new terminal tab so you can watch it.", "ko": "새 터미널 탭에서 명령을 실행합니다." },
+          "fields": [
+            { "key": "command", "type": "textarea", "label": { "en": "Command", "ko": "명령" }, "placeholder": "git pull" },
+            { "key": "folder", "type": "text", "label": { "en": "Folder", "ko": "폴더" }, "placeholder": "C:\\work" },
+            { "key": "shell", "type": "select", "label": { "en": "Shell", "ko": "셸" }, "default": "powershell", "options": [["powershell", { "en": "Windows PowerShell", "ko": "Windows PowerShell" }], ["pwsh", { "en": "PowerShell 7 (pwsh)", "ko": "PowerShell 7 (pwsh)" }], ["cmd", { "en": "Command Prompt (cmd)", "ko": "명령 프롬프트 (cmd)" }]] },
+            { "key": "keepOpen", "type": "checkbox", "label": { "en": "After", "ko": "끝난 뒤" }, "default": true, "text": { "en": "Keep the tab open", "ko": "탭 열어 두기" } },
+            { "key": "window", "type": "select", "label": { "en": "Where", "ko": "위치" }, "default": "tab", "options": [["tab", { "en": "New tab in last window", "ko": "마지막 창의 새 탭" }], ["new", { "en": "New window", "ko": "새 창" }]] }
+          ]
+        },
+        {
+          "id": "job", "glyph": "gear", "titled": true, "userTitle": false, "title": "Job",
+          "name": { "en": "Background Job", "ko": "백그라운드 작업" },
+          "tooltip": { "en": "Runs a command hidden. The key shows RUN, OK or FAIL. Press while running to stop it.", "ko": "명령을 숨겨서 실행. 키에 RUN/OK/FAIL 표시. 실행 중 누르면 중지." },
+          "fields": [
+            { "key": "command", "type": "textarea", "label": { "en": "Command", "ko": "명령" }, "placeholder": "python run_sim.py" },
+            { "key": "folder", "type": "text", "label": { "en": "Folder", "ko": "폴더" }, "placeholder": "C:\\work" },
+            { "key": "shell", "type": "select", "label": { "en": "Shell", "ko": "셸" }, "default": "powershell", "options": [["powershell", { "en": "Windows PowerShell", "ko": "Windows PowerShell" }], ["pwsh", { "en": "PowerShell 7 (pwsh)", "ko": "PowerShell 7 (pwsh)" }], ["cmd", { "en": "Command Prompt (cmd)", "ko": "명령 프롬프트 (cmd)" }]] },
+            { "key": "name", "type": "text", "label": { "en": "Label", "ko": "이름" }, "placeholder": "Sim", "help": { "en": "Short name shown on the key while idle.", "ko": "대기 중 키에 보일 짧은 이름." } }
+          ]
+        }
+      ]
+    }
+  ]
+}

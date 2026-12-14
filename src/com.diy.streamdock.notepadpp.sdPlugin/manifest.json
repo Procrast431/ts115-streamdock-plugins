@@ -1,0 +1,69 @@
+{
+  "SDKVersion": 3,
+  "Author": "DIY",
+  "Name": "Notepad++ (DIY)",
+  "Description": "Open files in Notepad++ and send it shortcuts.",
+  "Version": "0.2.0",
+  "URL": "https://github.com/Procrast431/ts115-streamdock-plugins",
+  "Icon": "static/plugin-icon.png",
+  "Category": "Notepad++ (DIY)",
+  "CategoryIcon": "static/category-icon.png",
+  "CodePath": "plugin/index.js",
+  "CodePathWin": "plugin/index.js",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "3.10.188.226"
+  },
+  "Nodejs": {
+    "Version": "20"
+  },
+  "Actions": [
+    {
+      "UUID": "com.diy.streamdock.notepadpp.open",
+      "Name": "Open File",
+      "Tooltip": "Opens a file in Notepad++, optionally at a line.",
+      "Icon": "static/action-open.png",
+      "States": [
+        {
+          "Image": "static/key-open.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Open"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    },
+    {
+      "UUID": "com.diy.streamdock.notepadpp.hotkey",
+      "Name": "Notepad++ Hotkey",
+      "Tooltip": "Brings Notepad++ to the front and presses a shortcut.",
+      "Icon": "static/action-hotkey.png",
+      "States": [
+        {
+          "Image": "static/key-hotkey.png",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "Title": "Hotkey"
+        }
+      ],
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": true,
+      "DisableAutomaticStates": true,
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ]
+}
